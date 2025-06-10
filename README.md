@@ -26,6 +26,12 @@ This repository is structured as follows:
 13. `string.c`: C program demonstrating string operations.
 14. `thred.c`: C program demonstrating multithreading.
 
+## Building the Examples
+
+Run `make` to compile the non-GTK examples. This will generate
+executables for the various practice programs in the repository.
+Use `make clean` to remove the compiled binaries.
+
 ## Note
 
 The `code_context.txt` file is an output file generated from [Get_code](https://github.com/Akhileshdandavati/Get_code.git) repository. It serves as a reference for the code snippets.
