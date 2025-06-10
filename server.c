@@ -38,21 +38,22 @@ void list_topics(int client_socket);
 
 int main()
 {
-	int server_socket, client_socket;
-	struct sockaddr_in server_addr, client_addr;
-	socklen_t client_len;
-	char *ip = "127.0.0.1";
+        int server_socket, client_socket;
+        struct sockaddr_in server_addr, client_addr;
+        socklen_t client_len;
+        const char *ip = "127.0.0.1";
+        const int port = 8888;
 
-	server_socket = socket(AF_LOCAL, SOCK_STREAM, 0);
+        server_socket = socket(AF_INET, SOCK_STREAM, 0);
 	if (server_socket < 0)
 	{
 		perror("Error creating server socket");
 		exit(1);
 	}
 
-	server_addr.sin_family = AF_LOCAL;
-	server_addr.sin_addr.s_addr = INADDR_ANY;
-	server_addr.sin_port = inet_addr(ip);
+        server_addr.sin_family = AF_INET;
+        server_addr.sin_addr.s_addr = inet_addr(ip);
+        server_addr.sin_port = htons(port);
 
 	if (bind(server_socket, (struct sockaddr *)&server_addr, sizeof(server_addr)) < 0)
 	{

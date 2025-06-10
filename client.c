@@ -39,14 +39,14 @@ int main()
   struct sockaddr_in server_address;
   char buffer[BUFFER_SIZE];
 
-  client_socket = socket(AF_LOCAL, SOCK_STREAM, 0);  //(Domain,type,protocol)
+  client_socket = socket(AF_INET, SOCK_STREAM, 0);  //(Domain,type,protocol)
   if (client_socket < 0)
   {
     perror("Error creating socket");
     exit(1);
   }
 
-  server_address.sin_family = AF_LOCAL;
+  server_address.sin_family = AF_INET;
   server_address.sin_port = htons(SERVER_PORT);
   if (inet_pton(AF_INET, SERVER_IP, &(server_address.sin_addr)) <= 0)
   {
@@ -60,15 +60,15 @@ int main()
     exit(1);
   }
 
-  send_message(client_socket, "Registration:akhilesh password123");
+  send_message(client_socket, "register:akhilesh password123");
   receive_message(client_socket, buffer, sizeof(buffer));
   printf("Server response: %s\n", buffer);
 
-  send_message(client_socket, "Authentication:akhilesh password123");
+  send_message(client_socket, "authenticate:akhilesh password123");
   receive_message(client_socket, buffer, sizeof(buffer));
   printf("Server response: %s\n", buffer);
 
-  send_message(client_socket, "CreateTopic:MyTopic");
+  send_message(client_socket, "create_topic:MyTopic");
   receive_message(client_socket, buffer, sizeof(buffer));
   printf("Server response: %s\n", buffer);
 
