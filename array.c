@@ -7,13 +7,27 @@ int main(){
     int m , mi,sot,x,src ;
     int *A;
     float avg;
-    
+
     printf("Enter the length of array\n");
-    scanf("%d",&n);
+    if (scanf("%d",&n) != 1 || n <= 0){
+        fprintf(stderr, "Invalid array length\n");
+        return 1;
+    }
+
     A = (int*)malloc(n* sizeof(int));
+    if(!A){
+        perror("Failed to allocate memory");
+        return 1;
+    }
+
     printf("Enter the elements of Array\n");
-    for(i=0;i<n;i++)
-    scanf("%d",&A[i]);
+    for(i=0;i<n;i++){
+        if(scanf("%d",&A[i]) != 1){
+            fprintf(stderr, "Invalid input\n");
+            free(A);
+            return 1;
+        }
+    }
 
     m=max(A,n);
     printf("The max value of an array is %d\n",m);
@@ -75,6 +89,7 @@ int sort(int A[],int k){
    }
   }
  }
+ return 0;
 }
 
 float average(int A[],int k){
