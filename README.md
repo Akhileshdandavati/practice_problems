@@ -1,36 +1,67 @@
 # Practice Problems
 
-Welcome to the Practice Problems repository! This repository contains various programming exercises to help you enhance your coding skills.
+A small collection of C/C++ practice programs covering core topics like arrays, strings, threading, socket communication, GTK UI basics, and simple algorithms.
 
-## Overview
+## Repository Contents
 
-This repository is structured as follows:
+| File | Language | Topic |
+|---|---|---|
+| `array.c`, `array.h` | C | Array operations and helper declarations |
+| `string.c` | C | String handling exercises |
+| `print_bytes.c` | C | Memory/byte-level inspection |
+| `MAX_subarray.cpp` | C++ | Sliding window / max in subarrays |
+| `Tic-Tac-Toe.c` | C | Console game logic |
+| `Student_database.c` | C | Basic data management with structs/files |
+| `thred.c` | C | Intro multithreading examples |
+| `pthred_prime_sum.c` | C | Prime sum with POSIX threads |
+| `pthread_consumer&producer.c` | C | Producer-consumer synchronization |
+| `server.c`, `client.c` | C | TCP socket server/client exercises |
+| `GTK_counter.c` | C + GTK | GTK counter UI |
+| `GTK_convert_to_interger.c` | C + GTK | GTK string-to-integer UI |
 
-- `code_context.txt`: Output file for reference.
-- `practice_problems/`: Directory containing the practice problems.
+> Note: File names are kept as originally authored.
 
-## List of Practice Problems
+## Quick Start
 
-1. `GTK_convert_to_interger.c`: C program for converting a string to an integer using GTK.
-2. `GTK_counter.c`: C program for implementing a counter using GTK.
-3. `Student_database.c`: C program for managing a student database.
-4. `pthred_prime_sum.c`: This C program concurrently sums consecutive prime numbers from a predefined list using pthreads.
-5. `Tic-Tac-Toe.c`: C program for implementing the Tic-Tac-Toe game.
-6. `array.c`: C program demonstrating array operations.
-7. `array.h`: Header file for array operations.
-8. `client.c`: C program for a client in a client-server model.
-9. `MAX_subarray.cpp`: This C++ program prints the maximum element in each subarray of size k within a given array.
-10. `print_bytes.c`: C program for printing bytes of a variable.
-11. `pthread_consumer&producer.c`: C program for implementing a multi-threaded consumer-producer problem using pthreads.
-12. `server.c`: C program for a server in a client-server model.
-13. `string.c`: C program demonstrating string operations.
-14. `thred.c`: C program demonstrating multithreading.
+### 1) Compile non-GTK C programs
 
-## Note
+```bash
+gcc -Wall -Wextra -O2 -o program_name source_file.c -lpthread
+```
 
-The `code_context.txt` file is an output file generated from [Get_code](https://github.com/Akhileshdandavati/Get_code.git) repository. It serves as a reference for the code snippets.
+Use `-lpthread` only for threading programs.
 
-## Signature
+### 2) Compile C++ program
 
-Name: Akhilesh Dandavati
+```bash
+g++ -Wall -Wextra -O2 -o max_subarray MAX_subarray.cpp
+```
+
+### 3) Compile GTK programs
+
+```bash
+gcc GTK_counter.c -o gtk_counter $(pkg-config --cflags --libs gtk+-3.0)
+gcc GTK_convert_to_interger.c -o gtk_convert_to_integer $(pkg-config --cflags --libs gtk+-3.0)
+```
+
+If GTK is not installed, install GTK 3 development packages for your OS first.
+
+## Suggested Learning Path
+
+1. Start with `array.c`, `string.c`, and `print_bytes.c`.
+2. Move to `Tic-Tac-Toe.c` and `Student_database.c` for larger logic flow.
+3. Practice concurrency with `thred.c`, `pthred_prime_sum.c`, and `pthread_consumer&producer.c`.
+4. Explore networking with `server.c` and `client.c`.
+5. Finish with GUI programs in `GTK_counter.c` and `GTK_convert_to_interger.c`.
+
+## Improvements You Can Add
+
+- Add a `Makefile` with named targets for each program.
+- Add sample input/output blocks for every file.
+- Add a short explanation of algorithmic complexity where relevant.
+- Split examples into folders (`basics/`, `threads/`, `network/`, `gtk/`).
+
+## Author
+
+**Akhilesh Dandavati**  
 Email: [akhileshdandavati@gmail.com](mailto:akhileshdandavati@gmail.com)
